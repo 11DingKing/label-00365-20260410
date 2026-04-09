@@ -1,0 +1,78 @@
+{
+  "name": "echarts-demo",
+  "displayName": "ECharts Demo",
+  "description": "A VS Code extension demo using ECharts",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "echarts-demo.showChart",
+        "title": "Show ECharts Demo"
+      },
+      {
+        "command": "echarts-demo.showLog",
+        "title": "Show ECharts Demo Log"
+      }
+    ],
+    "configuration": {
+      "title": "ECharts Demo",
+      "properties": {
+        "echartsDemo.chartTypes": {
+          "type": "array",
+          "default": [
+            "bar",
+            "line",
+            "pie"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "bar",
+              "line",
+              "pie"
+            ]
+          },
+          "description": "要显示的图表类型"
+        },
+        "echartsDemo.theme": {
+          "type": "string",
+          "default": "dark",
+          "enum": [
+            "dark",
+            "light"
+          ],
+          "description": "图表主题"
+        },
+        "echartsDemo.refreshInterval": {
+          "type": "number",
+          "default": 0,
+          "description": "自动刷新间隔（秒），0 表示不自动刷新"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0"
+  },
+  "dependencies": {
+    "echarts": "^6.0.0"
+  }
+}
