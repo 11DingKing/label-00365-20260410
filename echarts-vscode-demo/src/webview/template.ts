@@ -102,12 +102,24 @@ export function getWebviewContent(
   </div>
   <script>
     const charts = [];
+    const chartOptions = {};
     
     try {
       ${chartInitScripts}
       
       window.addEventListener('resize', () => {
         charts.forEach(chart => chart.resize());
+      });
+
+      window.addEventListener('message', (event) => {
+        const message = event.data;
+        if (message.command === 'refresh') {
+          console.log('Received refresh command, re-rendering charts');
+          charts.forEach(chart => {
+            chart.resize();
+            chart.setOption(chart.getOption(), true);
+          });
+        }
       });
     } catch (e) {
       console.error('Chart initialization failed:', e);
